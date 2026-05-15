@@ -1,6 +1,12 @@
 
+# Salesforce local
+.sf/orgs/
+.sfdx/tools/
+.sfdx/typings/
+
 # Playwright
 node_modules/
+/screenshots/
 /test-results/
 /playwright-report/
 /blob-report/

@@ -1,0 +1,69 @@
+<template>
+    <article class="slds-card">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon icon-name="standard:lead" size="small" alternative-text="Lead"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span class="slds-text-heading_small">Lead Routing Dashboard</span>
+                    </h2>
+                    <span class="slds-text-body_small slds-text-color_weak">
+                        Live view of all routed leads — updates when the Flow fires
+                    </span>
+                </div>
+            </header>
+            <div class="slds-col slds-no-flex slds-grid slds-grid_vertical-align-center">
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    variant="border-filled"
+                    size="medium"
+                    onclick={handleRefresh}
+                    title="Refresh"
+                    disabled={isLoading}
+                ></lightning-button-icon>
+                <template if:true={isLoading}>
+                    <lightning-spinner size="small" variant="brand" class="slds-m-left_x-small"></lightning-spinner>
+                </template>
+            </div>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={hasLeads}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={leads}
+                    columns={columns}
+                    hide-checkbox-column
+                    column-widths-mode="auto"
+                    class="slds-border_around slds-border_radius-medium"
+                ></lightning-datatable>
+            </template>
+
+            <template if:true={hasNoLeads}>
+                <div class="slds-illustration slds-illustration_small">
+                    <svg class="slds-illustration__svg" viewBox="0 0 454 300" aria-hidden="true">
+                        <use xlink:href="/assets/icons/illustrations/slds-sprite.svg#empty"></use>
+                    </svg>
+                    <h3 class="slds-text-heading_medium">No Routed Leads Yet</h3>
+                    <p class="slds-text-body_regular slds-text-color_weak">
+                        Leads will appear here once the routing flow fires.
+                    </p>
+                </div>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-box slds-theme_error slds-m-around_medium">
+                    Error loading leads. Try refreshing.
+                </div>
+            </template>
+        </div>
+
+        <footer class="slds-card__footer">
+            <span class="slds-text-body_small slds-text-color_weak">
+                Showing up to 50 most recently routed leads
+            </span>
+        </footer>
+    </article>
+</template>

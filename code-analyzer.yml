@@ -1,0 +1,11 @@
+engines:
+  pmd:
+    java_command: /opt/homebrew/opt/openjdk@17/bin/java
+  cpd:
+    java_command: /opt/homebrew/opt/openjdk@17/bin/java
+  sfge:
+    java_command: /opt/homebrew/opt/openjdk@17/bin/java
+  flow:
+    disable_engine: true
+  eslint:
+    auto_discover_eslint_config: false
